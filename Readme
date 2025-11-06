@@ -1,0 +1,41 @@
+Ancient DNA Variant Prioritization Pipeline (Nextflow DSL2)
+
+Goal: Identify unicorn-specific genetic variants related to rainbow hair color.
+
+Input: Paired-end FASTQ reads → Output: Functionally prioritized variants
+
+Pipeline Overview
+
+QC & Trimming (fastp, AdapterRemoval)
+Clean low-quality and ultrashort ancient DNA fragments.
+
+Merge Overlaps (AdapterRemoval --collapse)
+Merge overlapping pairs into single high-confidence reads.
+
+Decontamination (Kraken2 + filter)
+Keep only host (horse/unicorn lineage) reads, remove bacteria/human contaminants.
+
+Alignment & Cleanup (BWA, dedup, callable mask)
+Map reads to the mustang reference genome, remove PCR duplicates, restrict to mappable regions.
+
+Variant Calling (bcftools)
+Identify genomic differences between unicorn and mustang.
+
+Subtract Population Variants
+Remove variants common in modern mustangs; keep unicorn-unique alleles.
+
+Trait-Gene Filtering
+Keep only variants in known hair color genes (BED list).
+
+Functional Prioritization (VEP, SIFT, PolyPhen, KEGG)
+Predict deleteriousness and biological relevance; integrate pathway and ortholog data.
+
+Output
+
+unicorn_unique.vcf.gz → private variants
+
+functional_prioritized.tsv → ranked candidate adaptive variants
+
+summary
+
+“This modular, reproducible Nextflow pipeline traces ancient DNA reads through cleaning, decontamination, alignment, variant calling, and functional annotation — ultimately highlighting biologically meaningful mutations that may explain the unicorn’s rainbow haircolor”
